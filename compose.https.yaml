@@ -1,0 +1,70 @@
+services:
+  web:
+    environment:
+      DEPLOY_MODE: production
+      DOMAIN: "${DOMAIN:?Isi DOMAIN}"
+      COOKIE_SECURE: "1"
+      WORKERS: "${WORKERS:-2}"
+      ADMIN_KEY: "${ADMIN_KEY:?Jalankan node configure.mjs lebih dulu}"
+      PROXY_TOKEN: "${PROXY_TOKEN:?Isi PROXY_TOKEN}"
+      PUBLIC_ORIGIN: "https://${DOMAIN:?Isi DOMAIN}"
+      BACKUP_DIR: /snapshots
+      BACKUP_KEEP: "${BACKUP_KEEP:-7}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    volumes:
+      - snapshots:/snapshots
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "4"
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: "${DOMAIN:?Isi DOMAIN di .env}"
+      PROXY_TOKEN: "${PROXY_TOKEN:?Isi PROXY_TOKEN}"
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddyconfig:/config
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "4"
+  backup:
+    build: .
+    init: true
+    command: ["node","backup.mjs","--daily"]
+    restart: unless-stopped
+    network_mode: none
+    healthcheck:
+      disable: true
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      BACKUP_DIR: /snapshots
+      BACKUP_KEEP: "${BACKUP_KEEP:-7}"
+    volumes:
+      - community:/data
+      - snapshots:/snapshots
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  certificates:
+  caddyconfig:
+  snapshots:
+    name: sains-ngising-snapshots

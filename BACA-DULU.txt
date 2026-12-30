@@ -1,0 +1,32 @@
+sains.ngis.ing  |  Versi 3.1 mandiri Node.js 24 dan Docker
+
+Untuk publik, baca PRODUKSI.md. Jalur produksi menggunakan satu VPS, Docker Compose HTTPS dan cadangan harian. Situs tidak otomatis dipublikasikan oleh ZIP.
+
+Coba lokal di Windows
+1. Ekstrak ZIP ke folder Documents.
+2. Pasang Node.js 24 dari https://nodejs.org/en/download jika diperlukan.
+3. Klik MULAI-WINDOWS.cmd dan biarkan terminal terbuka.
+4. Buka http://127.0.0.1:3000/ di browser.
+
+Terminal
+  npm start
+
+Docker lokal
+  docker compose up -d --build
+
+Lihat README.md untuk panduan lokal dan HASIL-UJI.md untuk hasil pengujian.
+
+Menu Proyek memuat Tentang, Data sanitasi, Survei, Kemitraan dan Privasi.
+Klik EN di atas untuk bahasa Inggris. Klik ID untuk kembali.
+Demo bahasa Inggris di http://127.0.0.1:3000/?lang=en#tentang
+
+Panel admin di http://127.0.0.1:3000/#admin
+Buka data/admin-key.txt setelah program dijalankan untuk menemukan kunci.
+Jangan bagikan file ini. Jika ADMIN_KEY diatur pada server, pakai nilai tersebut.
+Tinjau antrean lokasi, foto dan ulasan sebelum publikasi.
+Periksa laporan serta jawaban survei dan kemitraan di panel yang sama.
+Sebelum migrasi versi 2.1 atau 3.0, buat cadangan dan baca PRODUKSI.md.
+ZIP tidak menyertakan data pengguna maupun kunci akses.
+
+Untuk membuat akun, pilih Cari Toilet lalu Masuk / Daftar.
+Hanya unggah foto fasilitas saat kosong.

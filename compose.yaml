@@ -1,0 +1,17 @@
+name: sains-ngising
+services:
+  web:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      REGISTRATION_CODE: "${REGISTRATION_CODE:-}"
+      ADMIN_KEY: "${ADMIN_KEY:-}"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    volumes:
+      - community:/data
+volumes:
+  community:
+    name: sains-ngising-community

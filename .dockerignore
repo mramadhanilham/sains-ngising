@@ -1,0 +1,14 @@
+*
+!package.json
+!server.mjs
+!runtime.mjs
+!moderation.mjs
+!directory.mjs
+!launch.mjs
+!backup.mjs
+!restore.mjs
+!schema.sql
+!public/
+!public/**
+
+!check-live.mjs

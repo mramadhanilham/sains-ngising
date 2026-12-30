@@ -1,0 +1,9 @@
+{
+  "name": "sains-ngising",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sains populer dan peta toilet Pontianak dan sekitarnya",
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {"start": "node launch.mjs", "load": "node load.mjs", "backup": "node backup.mjs", "test": "node --test test/site.test.mjs test/release.test.mjs"}
+}

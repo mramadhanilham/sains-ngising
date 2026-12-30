@@ -1,0 +1,10 @@
+.env
+data/
+backups/
+node_modules/
+*.sqlite*
+*.log
+
+snapshots/
+.env.*
+!.env.example
